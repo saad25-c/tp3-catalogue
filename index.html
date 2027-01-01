@@ -10,6 +10,13 @@
 <body>
   <main id="app">
     <h1>{{ titre }}</h1>
+    <div class="grille">
+      <article v-for="p in produits" :key="p.id" class="carte">
+        <h2>{{ p.nom }}</h2>
+        <p>{{ p.categorie }}</p>
+        <p class="prix">{{ p.prix }} DH</p>
+      </article>
+    </div>
   </main>
 
   <script>
@@ -17,6 +24,17 @@
       data() {
         return {
           titre: 'Mini catalogue',
+          produits: [
+            { id: 1, nom: 'Clavier mécanique', categorie: 'Informatique', prix: 450, stock: 12 },
+            { id: 2, nom: 'Casque audio', categorie: 'Audio', prix: 600, stock: 0 },
+            { id: 3, nom: 'Souris sans fil', categorie: 'Informatique', prix: 180, stock: 8 },
+            { id: 4, nom: 'Écouteurs Bluetooth', categorie: 'Audio', prix: 320, stock: 5 },
+            { id: 5, nom: 'Tapis de souris XXL', categorie: 'Accessoires', prix: 90, stock: 15 },
+            { id: 6, nom: 'Support PC portable', categorie: 'Accessoires', prix: 150, stock: 0 },
+            { id: 7, nom: 'Webcam HD', categorie: 'Informatique', prix: 350, stock: 4 },
+            { id: 8, nom: 'Enceinte portable', categorie: 'Audio', prix: 280, stock: 7 },
+            { id: 9, nom: 'Hub USB-C', categorie: 'Accessoires', prix: 210, stock: 3 },
+          ],
         };
       },
     }).mount('#app');
